@@ -38,7 +38,7 @@ export default async function Home() {
       }}
     >
       <Confete />
-      <h1>🚧 Em Obras 🚧</h1>
+      <h1>🚧 Em Construção 🚧</h1>
       <p>Reconstrução do TabNews conforme o curso.dev/ai</p>
       <p>
         {totalDeConteudos !== null
