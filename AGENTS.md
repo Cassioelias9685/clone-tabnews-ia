@@ -20,6 +20,10 @@ npm install     # instala as dependências
 npm run dev     # servidor de desenvolvimento (http://localhost:3000)
 npm run build   # build de produção
 npm start       # roda o build de produção
+npm run services:up    # sobe o Postgres local no Docker
+npm run services:stop  # para o Postgres local
+npm run services:down  # remove o container do Postgres
+npm test        # build + testes (exige o Postgres rodando)
 ```
 
 ## Convenções
@@ -29,3 +33,9 @@ npm start       # roda o build de produção
 - Componentes como funções com `export default`, em arquivos `.js`.
 - Mantenha as versões das dependências fixas (sem `^` ou `~`) no `package.json`.
 - Branch principal: `master`.
+
+## Testes
+
+- **Toda rota precisa de um teste E2E** (páginas e rotas de API). O teste faz requisições HTTP ao servidor do Next.js de verdade, que acessa o banco de verdade: nada de mocks do servidor ou do banco.
+- Os testes ficam em `tests/`, espelhando o caminho da rota (ex.: `tests/api/v1/status/get.test.js` para `GET /api/v1/status`).
+- O setup em `tests/servidor.js` carrega o `.env.development`, espera o Postgres responder e sobe o `next start`; use `inject("urlBase")` para montar as URLs.
