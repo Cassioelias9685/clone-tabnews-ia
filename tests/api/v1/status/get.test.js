@@ -28,8 +28,4 @@ describe("GET /api/v1/status", () => {
 
     expect(segunda.updated_at).not.toBe(primeira.updated_at);
   });
-
-  test("responde sem erro", async () => {
-    await fetch(`${urlBase}/api/v1/status`);
-  });
 });
